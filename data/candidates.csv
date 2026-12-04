@@ -1,0 +1,121 @@
+type,entity,field,value_a,value_b,suggested_fix,rules,authoritative,b_entity,issue_id
+conflict,3,genre,Progressive Rock,Crossover Prog,Progressive Rock,['systems_disagree'],False,3,C001
+conflict,A Piedi Nudi,formed_year,1991,1986,1991,['systems_disagree'],False,A Piedi Nudi,C002
+conflict,Bad Boys,formed_year,1964,1963,1964,['systems_disagree'],False,Bad Boys,C003
+conflict,F.T. Island,formed_year,2007,2010,2007,['systems_disagree'],False,F.T. Island,C004
+conflict,Foo Fighters,formed_year,1995,1994,1995,['systems_disagree'],False,Foo Fighters,C005
+conflict,Free,formed_year,1972,1971,1972,['systems_disagree'],False,Free,C006
+conflict,Hole,genre,Grunge,Glam Rock,Grunge,['systems_disagree'],False,Hole,C007
+conflict,House of Lords,genre,Hard Rock,Rock Music,Hard Rock,['systems_disagree'],False,House of Lords,C008
+conflict,Led Zeppelin,genre,Rock Music,Hard Rock,Rock Music,['systems_disagree'],False,Led Zeppelin,C009
+conflict,Pussy Riot,genre,Hardcore Punk,Beat Music,Hardcore Punk,['systems_disagree'],False,Pussy Riot,C010
+conflict,Silverstein,formed_year,2000,2005,2000,['systems_disagree'],False,Silverstein,C011
+conflict,Sleepy Sleepers,genre,Comedy Music,Black Metal,Comedy Music,['systems_disagree'],False,Sleepy Sleepers,C012
+conflict,Suede,formed_year,1989,1990,1989,['systems_disagree'],False,Suede,C013
+conflict,The Clash,genre,Reggae,Punk Rock,Reggae,['systems_disagree'],False,The Clash,C014
+conflict,The Exploited,genre,Hardcore Punk,Funk,Hardcore Punk,['systems_disagree'],False,The Exploited,C015
+conflict,The Strokes,genre,Indie Rock,Rock Music,Indie Rock,['systems_disagree'],False,The Strokes,C016
+conflict,Tom Petty and the Heartbreakers,genre,Rock Music,Heartland Rock,Rock Music,['systems_disagree'],False,Tom Petty and the Heartbreakers,C017
+duplicate,"Albert Hammond Jr ~ Albert Hammond, Jr.",artist_name,,"Albert Hammond Jr | Albert Hammond, Jr.",needs_human,['lookalike_names_in_system_b'],False,"Albert Hammond Jr ~ Albert Hammond, Jr.",C018
+duplicate,Alice Cooper ~ Calico Cooper,artist_name,,Alice Cooper | Calico Cooper,needs_human,['lookalike_names_in_system_b'],False,Alice Cooper ~ Calico Cooper,C019
+duplicate,Almah,band_name,Almah,ALMAH,Almah,['normalized_name_match'],False,ALMAH,C020
+duplicate,Andrew Giddings,artist_name,Andrew Giddings,The Andrew Giddings,Andrew Giddings,['normalized_name_match'],False,The Andrew Giddings,C021
+duplicate,Boz Burrell,artist_name,Boz Burrell,boz burrell,Boz Burrell,['normalized_name_match'],False,boz burrell,C022
+duplicate,Brian Bell ~ Brian Bethell,artist_name,,Brian Bell | Brian Bethell,needs_human,['lookalike_names_in_system_b'],False,Brian Bell ~ Brian Bethell,C023
+duplicate,Control Denied,band_name,Control Denied,The Control Denied,Control Denied,['normalized_name_match'],False,The Control Denied,C024
+duplicate,Dark Tranquillity,band_name,Dark Tranquillity,The Dark Tranquillity,Dark Tranquillity,['normalized_name_match'],False,The Dark Tranquillity,C025
+duplicate,David Brown ~ David Byron,artist_name,,David Brown | David Byron,needs_human,['lookalike_names_in_system_b'],False,David Brown ~ David Byron,C026
+duplicate,Evanescence,band_name,Evanescence,The Evanescence,Evanescence,['normalized_name_match'],False,The Evanescence,C027
+duplicate,Family ~ The Family,band_name,,Family | The Family,needs_human,['lookalike_names_in_system_b'],False,Family ~ The Family,C028
+duplicate,Gary Wallis ~ Larry Wallis,artist_name,,Gary Wallis | Larry Wallis,needs_human,['lookalike_names_in_system_b'],False,Gary Wallis ~ Larry Wallis,C029
+duplicate,Jason Bonham ~ John Bonham,artist_name,,Jason Bonham | John Bonham,needs_human,['lookalike_names_in_system_b'],False,Jason Bonham ~ John Bonham,C030
+duplicate,Jochen Petersen ~ John Petersen,artist_name,,Jochen Petersen | John Petersen,needs_human,['lookalike_names_in_system_b'],False,Jochen Petersen ~ John Petersen,C031
+duplicate,José Areas,artist_name,José Areas,Jos éAreas,José Areas,['fuzzy_name_match'],False,Jos éAreas,C032
+duplicate,Klaus Renft Combo,band_name,Klaus Renft Combo,Klasu Renft Combo,Klaus Renft Combo,['fuzzy_name_match'],False,Klasu Renft Combo,C033
+duplicate,Los Lobos,band_name,Los Lobos,Los  Lobos,Los Lobos,['normalized_name_match'],False,Los  Lobos,C034
+duplicate,Mitch Guindon,artist_name,Mitch Guindon,Mitch  Guindon,Mitch Guindon,['normalized_name_match'],False,Mitch  Guindon,C035
+duplicate,Mudcrutch,band_name,Mudcrutch,mudcrutch,Mudcrutch,['normalized_name_match'],False,mudcrutch,C036
+duplicate,New Order ~ The New Order,band_name,,New Order | The New Order,needs_human,['lookalike_names_in_system_b'],False,New Order ~ The New Order,C037
+duplicate,Passenger ~ Passengers,band_name,,Passenger | Passengers,needs_human,['lookalike_names_in_system_b'],False,Passenger ~ Passengers,C038
+duplicate,Ride ~ The Rides,band_name,,Ride | The Rides,needs_human,['lookalike_names_in_system_b'],False,Ride ~ The Rides,C039
+duplicate,Thy Serpent,band_name,Thy Serpent,THY SERPENT,Thy Serpent,['normalized_name_match'],False,THY SERPENT,C040
+missing,Aya RL,formed_year,,,needs_human,['required_field'],True,Aya RL,C041
+missing,Bam Bam,genre,Grunge,,Grunge,['required_field'],True,Bam Bam,C042
+missing,Birth Control,formed_year,1966,,1966,['required_field'],True,Birth Control,C043
+missing,Black Label Society,formed_year,1998,,1998,['required_field'],True,Black Label Society,C044
+missing,Boh Foi Toch,formed_year,,,needs_human,['required_field'],True,Boh Foi Toch,C045
+missing,Die Toten Hosen,genre,Unknown,Unknown,needs_human,['required_field'],True,Die Toten Hosen,C046
+missing,DragonForce,genre,Power Metal,,Power Metal,['required_field'],True,DragonForce,C047
+missing,Enuff Z'nuff,formed_year,,,needs_human,['required_field'],True,Enuff Z'nuff,C048
+missing,"Ferry, Franco, René, Danny e Gaby",genre,Unknown,Unknown,needs_human,['required_field'],True,"Ferry, Franco, René, Danny e Gaby",C049
+missing,Fourth Quarter Cigar,formed_year,,,needs_human,['required_field'],True,Fourth Quarter Cigar,C050
+missing,Gold Key,genre,Unknown,Unknown,needs_human,['required_field'],True,Gold Key,C051
+missing,Hot Tuna,formed_year,,,needs_human,['required_field'],True,Hot Tuna,C052
+missing,Kyyria,formed_year,,,needs_human,['required_field'],True,Kyyria,C053
+missing,Kyyria,genre,Unknown,Unknown,needs_human,['required_field'],True,Kyyria,C054
+missing,Maanam,formed_year,,,needs_human,['required_field'],True,Maanam,C055
+missing,Manal,formed_year,,,needs_human,['required_field'],True,Manal,C056
+missing,Moheener Ghoraguli,formed_year,1975,,1975,['required_field'],True,Moheener Ghoraguli,C057
+missing,Moon Cakes,formed_year,,,needs_human,['required_field'],True,Moon Cakes,C058
+missing,Moon Cakes,genre,Unknown,Unknown,needs_human,['required_field'],True,Moon Cakes,C059
+missing,Nero and the Gladiators,genre,Unknown,Unknown,needs_human,['required_field'],True,Nero and the Gladiators,C060
+missing,Pendragon,formed_year,,,needs_human,['required_field'],True,Pendragon,C061
+missing,Popeda,genre,Rock Music,,Rock Music,['required_field'],True,Popeda,C062
+missing,Ptaky,formed_year,,,needs_human,['required_field'],True,Ptaky,C063
+missing,Show-Ya,formed_year,1982,,1982,['required_field'],True,Show-Ya,C064
+missing,Slumgudgeon,formed_year,,,needs_human,['required_field'],True,Slumgudgeon,C065
+missing,Slumgudgeon,genre,Unknown,Unknown,needs_human,['required_field'],True,Slumgudgeon,C066
+missing,Small Faces,formed_year,,,needs_human,['required_field'],True,Small Faces,C067
+missing,Soulfly,genre,Groove Metal,,Groove Metal,['required_field'],True,Soulfly,C068
+missing,Staind,genre,Alternative Metal,,Alternative Metal,['required_field'],True,Staind,C069
+missing,Streetwalkers,formed_year,,,needs_human,['required_field'],True,Streetwalkers,C070
+missing,The Arnold Corns,genre,Unknown,Unknown,needs_human,['required_field'],True,The Arnold Corns,C071
+missing,The Kingsmen,formed_year,1959,,1959,['required_field'],True,The Kingsmen,C072
+missing,The Pineapple Thief,formed_year,,,needs_human,['required_field'],True,The Pineapple Thief,C073
+missing,The Rasmus,formed_year,1994,,1994,['required_field'],True,The Rasmus,C074
+missing,The Slits,genre,Unknown,Unknown,needs_human,['required_field'],True,The Slits,C075
+missing,The Spiders from Mars,formed_year,,,needs_human,['required_field'],True,The Spiders from Mars,C076
+missing,The Stills-Young Band,formed_year,,,needs_human,['required_field'],True,The Stills-Young Band,C077
+missing,The Stills-Young Band,genre,Unknown,Unknown,needs_human,['required_field'],True,The Stills-Young Band,C078
+missing,The Vanguards,formed_year,,,needs_human,['required_field'],True,The Vanguards,C079
+missing,The Ya Ya's,formed_year,,,needs_human,['required_field'],True,The Ya Ya's,C080
+missing,The Ya Ya's,genre,Unknown,Unknown,needs_human,['required_field'],True,The Ya Ya's,C081
+missing,Tomorrow,genre,Psychedelic Rock,,Psychedelic Rock,['required_field'],True,Tomorrow,C082
+missing,Transplants,genre,Unknown,Unknown,needs_human,['required_field'],True,Transplants,C083
+missing,Verenpisara,formed_year,,,needs_human,['required_field'],True,Verenpisara,C084
+missing,Verenpisara,genre,Unknown,Unknown,needs_human,['required_field'],True,Verenpisara,C085
+orphan,Carter Randell @ Glass Lantern Society,membership,,Carter Randell @ Glass Lantern Society,remove,['reference_not_in_catalog'],True,Carter Randell @ Glass Lantern Society,C086
+orphan,Dex Halloway @ Buckingham Nicks,membership,,Dex Halloway @ Buckingham Nicks,remove,['reference_not_in_catalog'],True,Dex Halloway @ Buckingham Nicks,C087
+orphan,Elena Brisk @ Survivor,membership,,Elena Brisk @ Survivor,remove,['reference_not_in_catalog'],True,Elena Brisk @ Survivor,C088
+orphan,Frank Dostal @ Northbound Saints,membership,,Frank Dostal @ Northbound Saints,remove,['reference_not_in_catalog'],True,Frank Dostal @ Northbound Saints,C089
+orphan,Fyfe Ewing @ The Midnight Orchards,membership,,Fyfe Ewing @ The Midnight Orchards,remove,['reference_not_in_catalog'],True,Fyfe Ewing @ The Midnight Orchards,C090
+orphan,Jeff Aug @ Velvet Harbor,membership,,Jeff Aug @ Velvet Harbor,remove,['reference_not_in_catalog'],True,Jeff Aug @ Velvet Harbor,C091
+orphan,Marlo Quintana @ Heart,membership,,Marlo Quintana @ Heart,remove,['reference_not_in_catalog'],True,Marlo Quintana @ Heart,C092
+orphan,Philippe Le Bour @ Paper Satellites,membership,,Philippe Le Bour @ Paper Satellites,remove,['reference_not_in_catalog'],True,Philippe Le Bour @ Paper Satellites,C093
+orphan,Priya Venkataraman @ OSI,membership,,Priya Venkataraman @ OSI,remove,['reference_not_in_catalog'],True,Priya Venkataraman @ OSI,C094
+orphan,Steve Ferrone @ Copper Static,membership,,Steve Ferrone @ Copper Static,remove,['reference_not_in_catalog'],True,Steve Ferrone @ Copper Static,C095
+orphan,Sunny Okafor @ Rancid,membership,,Sunny Okafor @ Rancid,remove,['reference_not_in_catalog'],True,Sunny Okafor @ Rancid,C096
+orphan,Tobias Wrenfield @ Lady Pank,membership,,Tobias Wrenfield @ Lady Pank,remove,['reference_not_in_catalog'],True,Tobias Wrenfield @ Lady Pank,C097
+policy_violation,Aerosmith,formed_year,1969,1899,1969,['year_out_of_range'],True,Aerosmith,C098
+policy_violation,Battlelore,formed_year,1999,1776,1999,['year_out_of_range'],True,Battlelore,C099
+policy_violation,Bob Wills and His Texas Playboys,formed_year,1934,1934,needs_human,['unusual_early_year'],False,Bob Wills and His Texas Playboys,C100
+policy_violation,C'el Revuelta @ Black Flag,connection_type,Member,Unknown,Member,['invalid_connection_type'],True,C'el Revuelta @ Black Flag,C101
+policy_violation,David Glotzbach @ Surfing Stingrays,connection_type,Member,Guest,Member,['invalid_connection_type'],True,David Glotzbach @ Surfing Stingrays,C102
+policy_violation,David Taiff Ball @ Killing Joke,connection_type,Member,Memeber,Member,['invalid_connection_type'],True,David Taiff Ball @ Killing Joke,C103
+policy_violation,Gina Stile @ Vixen,connection_type,Member,Producer,Member,['invalid_connection_type'],True,Gina Stile @ Vixen,C104
+policy_violation,Julian Casablancas @ The Voidz,connection_type,Member,Session Player,Member,['invalid_connection_type'],True,Julian Casablancas @ The Voidz,C105
+policy_violation,Kult,formed_year,1982,1850,1982,['year_out_of_range'],True,Kult,C106
+policy_violation,Neal Schon @ Hardline,connection_type,Member,Fan,Member,['invalid_connection_type'],True,Neal Schon @ Hardline,C107
+policy_violation,Original Dixieland Jass Band,formed_year,1916,1916,needs_human,['unusual_early_year'],False,Original Dixieland Jass Band,C108
+policy_violation,Smash Mouth,formed_year,1994,2045,1994,['year_out_of_range'],True,Smash Mouth,C109
+policy_violation,Sons of the Pioneers,formed_year,1933,1933,needs_human,['unusual_early_year'],False,Sons of the Pioneers,C110
+policy_violation,The Andrews Sisters,formed_year,1925,1925,needs_human,['unusual_early_year'],False,The Andrews Sisters,C111
+policy_violation,The Carter Family,formed_year,1927,1927,needs_human,['unusual_early_year'],False,The Carter Family,C112
+policy_violation,The Ink Spots,formed_year,1934,1934,needs_human,['unusual_early_year'],False,The Ink Spots,C113
+policy_violation,The Mills Brothers,formed_year,1928,1928,needs_human,['unusual_early_year'],False,The Mills Brothers,C114
+policy_violation,Warpaint,formed_year,2004,2099,2004,['year_out_of_range'],True,Warpaint,C115
+policy_violation,a2RK,formed_year,2015,2031,2015,['year_out_of_range'],True,a2RK,C116
+suspected_collision,John Paul Jones,identity,,"Led Zeppelin (1968), Them Crooked Vultures (2009)",needs_human,['name_spans_distant_bands'],False,John Paul Jones,C117
+suspected_collision,Maciej Starosta,identity,,"Acid Drinkers (1986), Orkiestra Dorosłych Dzieci (2023)",needs_human,['name_spans_distant_bands'],False,Maciej Starosta,C118
+suspected_collision,Mick Jones,identity,,"Nero and the Gladiators (1960), Spooky Tooth (1967), The Clash (1976), Gorillaz (1998)",needs_human,['name_spans_distant_bands'],False,Mick Jones,C119
+suspected_collision,Steve Morse,identity,,"Deep Purple (1968), Kansas (1970), Flying Colors (2012)",needs_human,['name_spans_distant_bands'],False,Steve Morse,C120

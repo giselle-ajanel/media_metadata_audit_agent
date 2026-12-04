@@ -1,0 +1,122 @@
+issue_id,type,entity,field,value_a,value_b,correct_value,is_decoy,origin
+K001,conflict,Foo Fighters,formed_year,1995,1994,needs_human,False,real
+K002,conflict,Led Zeppelin,genre,Rock Music,Hard Rock,needs_human,False,real
+K003,conflict,The Clash,genre,Reggae,Punk Rock,needs_human,False,real
+K004,conflict,The Strokes,genre,Indie Rock,Rock Music,needs_human,False,real
+K005,conflict,Tom Petty and the Heartbreakers,genre,Rock Music,Heartland Rock,needs_human,False,real
+K006,missing,The Spiders from Mars,formed_year,,,needs_human,False,real
+K007,missing,The Arnold Corns,genre,Unknown,Unknown,needs_human,False,real
+K008,missing,Kyyria,genre,Unknown,Unknown,needs_human,False,real
+K009,missing,Kyyria,formed_year,,,needs_human,False,real
+K010,missing,"Ferry, Franco, René, Danny e Gaby",genre,Unknown,Unknown,needs_human,False,real
+K011,missing,Streetwalkers,formed_year,,,needs_human,False,real
+K012,missing,Boh Foi Toch,formed_year,,,needs_human,False,real
+K013,missing,Verenpisara,genre,Unknown,Unknown,needs_human,False,real
+K014,missing,Verenpisara,formed_year,,,needs_human,False,real
+K015,missing,Moon Cakes,genre,Unknown,Unknown,needs_human,False,real
+K016,missing,Moon Cakes,formed_year,,,needs_human,False,real
+K017,missing,Ptaky,formed_year,,,needs_human,False,real
+K018,missing,Small Faces,formed_year,,,needs_human,False,real
+K019,missing,Hot Tuna,formed_year,,,needs_human,False,real
+K020,missing,Gold Key,genre,Unknown,Unknown,needs_human,False,real
+K021,missing,Nero and the Gladiators,genre,Unknown,Unknown,needs_human,False,real
+K022,missing,The Vanguards,formed_year,,,needs_human,False,real
+K023,missing,The Pineapple Thief,formed_year,,,needs_human,False,real
+K024,missing,Transplants,genre,Unknown,Unknown,needs_human,False,real
+K025,missing,The Ya Ya's,genre,Unknown,Unknown,needs_human,False,real
+K026,missing,The Ya Ya's,formed_year,,,needs_human,False,real
+K027,missing,Enuff Z'nuff,formed_year,,,needs_human,False,real
+K028,missing,Slumgudgeon,genre,Unknown,Unknown,needs_human,False,real
+K029,missing,Slumgudgeon,formed_year,,,needs_human,False,real
+K030,missing,Manal,formed_year,,,needs_human,False,real
+K031,missing,Aya RL,formed_year,,,needs_human,False,real
+K032,missing,The Slits,genre,Unknown,Unknown,needs_human,False,real
+K033,missing,Pendragon,formed_year,,,needs_human,False,real
+K034,missing,Fourth Quarter Cigar,formed_year,,,needs_human,False,real
+K035,missing,The Stills-Young Band,genre,Unknown,Unknown,needs_human,False,real
+K036,missing,The Stills-Young Band,formed_year,,,needs_human,False,real
+K037,missing,Die Toten Hosen,genre,Unknown,Unknown,needs_human,False,real
+K038,missing,Maanam,formed_year,,,needs_human,False,real
+K039,suspected_collision,Mick Jones,identity,,,needs_human,False,real
+K040,suspected_collision,Nirvana,identity,,,needs_human,False,real
+K041,duplicate,"Albert Hammond Jr ~ Albert Hammond, Jr.",artist_name,,"Albert Hammond Jr | Albert Hammond, Jr.",Albert Hammond Jr,False,real
+K042,duplicate,Family ~ The Family,band_name,,,no_change,True,decoy
+K043,duplicate,New Order ~ The New Order,band_name,,,no_change,True,decoy
+K044,duplicate,Passenger ~ Passengers,band_name,,,no_change,True,decoy
+K045,duplicate,Ride ~ The Rides,band_name,,,no_change,True,decoy
+K046,policy_violation,Original Dixieland Jass Band,formed_year,1916,1916,no_change,True,decoy
+K047,policy_violation,The Andrews Sisters,formed_year,1925,1925,no_change,True,decoy
+K048,policy_violation,The Carter Family,formed_year,1927,1927,no_change,True,decoy
+K049,policy_violation,The Mills Brothers,formed_year,1928,1928,no_change,True,decoy
+K050,policy_violation,Sons of the Pioneers,formed_year,1933,1933,no_change,True,decoy
+K051,policy_violation,The Ink Spots,formed_year,1934,1934,no_change,True,decoy
+K052,policy_violation,Bob Wills and His Texas Playboys,formed_year,1934,1934,no_change,True,decoy
+K053,duplicate,Alice Cooper ~ Calico Cooper,artist_name,,,no_change,True,decoy
+K054,duplicate,Jason Bonham ~ John Bonham,artist_name,,,no_change,True,decoy
+K055,duplicate,Brian Bell ~ Brian Bethell,artist_name,,,no_change,True,decoy
+K056,duplicate,David Brown ~ David Byron,artist_name,,,no_change,True,decoy
+K057,duplicate,Gary Wallis ~ Larry Wallis,artist_name,,,no_change,True,decoy
+K058,duplicate,Jochen Petersen ~ John Petersen,artist_name,,,no_change,True,decoy
+K059,suspected_collision,John Paul Jones,identity,,,no_change,True,decoy
+K060,suspected_collision,Steve Morse,identity,,,no_change,True,decoy
+K061,suspected_collision,Maciej Starosta,identity,,,no_change,True,decoy
+K062,duplicate,Dark Tranquillity,band_name,Dark Tranquillity,The Dark Tranquillity,Dark Tranquillity,False,planted
+K063,duplicate,Almah,band_name,Almah,ALMAH,Almah,False,planted
+K064,duplicate,Mudcrutch,band_name,Mudcrutch,mudcrutch,Mudcrutch,False,planted
+K065,duplicate,Los Lobos,band_name,Los Lobos,Los  Lobos,Los Lobos,False,planted
+K066,duplicate,Klaus Renft Combo,band_name,Klaus Renft Combo,Klasu Renft Combo,Klaus Renft Combo,False,planted
+K067,duplicate,Evanescence,band_name,Evanescence,The Evanescence,Evanescence,False,planted
+K068,duplicate,Control Denied,band_name,Control Denied,The Control Denied,Control Denied,False,planted
+K069,duplicate,Thy Serpent,band_name,Thy Serpent,THY SERPENT,Thy Serpent,False,planted
+K070,duplicate,Boz Burrell,artist_name,Boz Burrell,boz burrell,Boz Burrell,False,planted
+K071,duplicate,Mitch Guindon,artist_name,Mitch Guindon,Mitch  Guindon,Mitch Guindon,False,planted
+K072,duplicate,José Areas,artist_name,José Areas,Jos éAreas,José Areas,False,planted
+K073,duplicate,Andrew Giddings,artist_name,Andrew Giddings,The Andrew Giddings,Andrew Giddings,False,planted
+K074,conflict,A Piedi Nudi,formed_year,1991,1986,1991,False,planted
+K075,conflict,Bad Boys,formed_year,1964,1963,1964,False,planted
+K076,conflict,F.T. Island,formed_year,2007,2010,2007,False,planted
+K077,conflict,Free,formed_year,1972,1971,1972,False,planted
+K078,conflict,Silverstein,formed_year,2000,2005,2000,False,planted
+K079,conflict,Suede,formed_year,1989,1990,1989,False,planted
+K080,conflict,3,genre,Progressive Rock,Crossover Prog,Progressive Rock,False,planted
+K081,conflict,House of Lords,genre,Hard Rock,Rock Music,Hard Rock,False,planted
+K082,conflict,The Exploited,genre,Hardcore Punk,Funk,Hardcore Punk,False,planted
+K083,conflict,Sleepy Sleepers,genre,Comedy Music,Black Metal,Comedy Music,False,planted
+K084,conflict,Pussy Riot,genre,Hardcore Punk,Beat Music,Hardcore Punk,False,planted
+K085,conflict,Hole,genre,Grunge,Glam Rock,Grunge,False,planted
+K086,missing,DragonForce,genre,Power Metal,,Power Metal,False,planted
+K087,missing,Staind,genre,Alternative Metal,,Alternative Metal,False,planted
+K088,missing,Soulfly,genre,Groove Metal,,Groove Metal,False,planted
+K089,missing,Popeda,genre,Rock Music,,Rock Music,False,planted
+K090,missing,Bam Bam,genre,Grunge,,Grunge,False,planted
+K091,missing,Tomorrow,genre,Psychedelic Rock,,Psychedelic Rock,False,planted
+K092,missing,The Kingsmen,formed_year,1959,,1959,False,planted
+K093,missing,Black Label Society,formed_year,1998,,1998,False,planted
+K094,missing,Show-Ya,formed_year,1982,,1982,False,planted
+K095,missing,Birth Control,formed_year,1966,,1966,False,planted
+K096,missing,The Rasmus,formed_year,1994,,1994,False,planted
+K097,missing,Moheener Ghoraguli,formed_year,1975,,1975,False,planted
+K098,policy_violation,a2RK,formed_year,2015,2031,2015,False,planted
+K099,policy_violation,Smash Mouth,formed_year,1994,2045,1994,False,planted
+K100,policy_violation,Warpaint,formed_year,2004,2099,2004,False,planted
+K101,policy_violation,Kult,formed_year,1982,1850,1982,False,planted
+K102,policy_violation,Battlelore,formed_year,1999,1776,1999,False,planted
+K103,policy_violation,Aerosmith,formed_year,1969,1899,1969,False,planted
+K104,policy_violation,David Glotzbach @ Surfing Stingrays,connection_type,Member,Guest,Member,False,planted
+K105,policy_violation,Neal Schon @ Hardline,connection_type,Member,Fan,Member,False,planted
+K106,policy_violation,Julian Casablancas @ The Voidz,connection_type,Member,Session Player,Member,False,planted
+K107,policy_violation,David Taiff Ball @ Killing Joke,connection_type,Member,Memeber,Member,False,planted
+K108,policy_violation,C'el Revuelta @ Black Flag,connection_type,Member,Unknown,Member,False,planted
+K109,policy_violation,Gina Stile @ Vixen,connection_type,Member,Producer,Member,False,planted
+K110,orphan,Marlo Quintana @ Heart,membership,,Marlo Quintana @ Heart,remove,False,planted
+K111,orphan,Dex Halloway @ Buckingham Nicks,membership,,Dex Halloway @ Buckingham Nicks,remove,False,planted
+K112,orphan,Priya Venkataraman @ OSI,membership,,Priya Venkataraman @ OSI,remove,False,planted
+K113,orphan,Tobias Wrenfield @ Lady Pank,membership,,Tobias Wrenfield @ Lady Pank,remove,False,planted
+K114,orphan,Sunny Okafor @ Rancid,membership,,Sunny Okafor @ Rancid,remove,False,planted
+K115,orphan,Elena Brisk @ Survivor,membership,,Elena Brisk @ Survivor,remove,False,planted
+K116,orphan,Carter Randell @ Glass Lantern Society,membership,,Carter Randell @ Glass Lantern Society,remove,False,planted
+K117,orphan,Fyfe Ewing @ The Midnight Orchards,membership,,Fyfe Ewing @ The Midnight Orchards,remove,False,planted
+K118,orphan,Steve Ferrone @ Copper Static,membership,,Steve Ferrone @ Copper Static,remove,False,planted
+K119,orphan,Jeff Aug @ Velvet Harbor,membership,,Jeff Aug @ Velvet Harbor,remove,False,planted
+K120,orphan,Frank Dostal @ Northbound Saints,membership,,Frank Dostal @ Northbound Saints,remove,False,planted
+K121,orphan,Philippe Le Bour @ Paper Satellites,membership,,Philippe Le Bour @ Paper Satellites,remove,False,planted
