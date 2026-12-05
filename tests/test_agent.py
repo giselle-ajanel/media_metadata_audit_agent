@@ -122,3 +122,40 @@ def test_catalog_source_disagreement_always_goes_to_a_human():
     result, _ = run(["done", proposal(proposed_fix="Reggae", confidence=1.0)], cand)
     assert result["proposed_fix"] == "needs_human" and result["status"] == "escalated"
     assert "source rows disagree" in result["route_reason"]
+
+
+def test_invented_value_goes_to_a_human():
+    result, _ = run(["done", proposal(proposed_fix="Yacht Rock", confidence=0.99)])
+    assert result["proposed_fix"] == "needs_human" and result["status"] == "escalated"
+    assert "does not appear" in result["route_reason"]
+
+
+def test_value_found_by_a_tool_is_allowed():
+    cand = candidate(type="missing", value_a="", value_b="", suggested_fix="needs_human")
+    result, _ = run([[("compare_records", {"entity": "Heart"})], "done",
+                     proposal(classification="missing", proposed_fix="Rock Music")], cand)
+    assert result["status"] == "recommended"
+
+
+def test_bad_tool_arguments_do_not_crash_the_run():
+    result, _ = run([[("lookup_record", {"wrong_arg": "x"})], "done", proposal()])
+    assert result["status"] == "recommended"
+
+
+def test_remove_is_only_allowed_for_orphans():
+    cand = candidate(type="duplicate", entity="Alice Cooper ~ Calico Cooper", field="artist_name",
+                     value_a="", value_b="Alice Cooper | Calico Cooper", suggested_fix="needs_human")
+    result, _ = run(["done", proposal(classification="orphan", proposed_fix="remove")], cand)
+    assert result["proposed_fix"] == "needs_human" and result["status"] == "escalated"
+
+
+def test_pair_entities_get_explained_to_the_model():
+    cand = candidate(type="duplicate", entity="Alice Cooper ~ Calico Cooper", field="artist_name",
+                     value_a="", value_b="Alice Cooper | Calico Cooper", suggested_fix="needs_human")
+    client = FakeClient(["done", proposal(classification="false_alarm", proposed_fix="no_change")])
+    seen = []
+    original = client.generate_content
+    client.generate_content = lambda **kw: (seen.append(kw["contents"]), original(**kw))[1]
+    client.models = client
+    agent.investigate_candidate(agent.build_graph(client), cand)
+    assert "PAIR of names" in seen[0][0].parts[0].text

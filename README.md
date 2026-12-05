@@ -18,6 +18,10 @@ The data is a music dataset (1,142 rows, 1,028 artists, 210 bands) from my earli
 - **System A, "Catalog"**: the system of record. One row per band (band, genre, formed_year) and one row per membership (artist, band, role, connection_type).
 - **System B, "Asset Management"**: a copy of System A with 60 planted errors.
 
+![Review queue: the agent dismisses a lookalike-name decoy with evidence, and a human makes the call](docs/review_app.png)
+
+*The review app: the agent explains why "Family" and "The Family" are two different real bands; the reviewer approves, edits, or rejects.*
+
 ## Architecture
 
 ```mermaid
@@ -98,7 +102,7 @@ python agent.py              # investigate every candidate (resumes if interrupt
 python eval.py               # rules only vs rules plus agent
 streamlit run app.py         # review queue
 
-pytest                       # 36 tests, all LLM calls mocked
+pytest                       # 41 tests, all LLM calls mocked
 ```
 
 `agent.py --limit 5` runs a few issues; `agent.py --fresh` starts over. On a free Gemini key, `REQUEST_DELAY_SECONDS` in `config.py` paces requests, per-minute rate limits wait and retry, and a used-up daily quota stops the run so the next run resumes where it stopped.
@@ -107,7 +111,7 @@ pytest                       # 36 tests, all LLM calls mocked
 
 Answer key: 101 real issues (60 planted, 41 already in the source data) and 20 decoys. Rules produced 120 candidates.
 
-Rules + agent: 120 of 120 candidates investigated (94 by `gemini-3.5-flash-lite`, 26 by `gemini-3.1-flash-lite`), 0 sent to a human by the fallback (model error or invalid JSON twice). Confidence threshold: 0.85.
+Rules + agent: 120 of 120 candidates investigated (120 by `gemini-3.1-flash-lite`), 0 sent to a human by the fallback (model error or invalid JSON twice). Confidence threshold: 0.85.
 
 | Metric | Rules only | Rules + agent |
 |---|---|---|
@@ -116,26 +120,29 @@ Rules + agent: 120 of 120 candidates investigated (94 by `gemini-3.5-flash-lite`
 | Recall: missing | 45/45 (100%) | 45/45 (100%) |
 | Recall: orphan | 12/12 (100%) | 12/12 (100%) |
 | Recall: policy_violation | 12/12 (100%) | 12/12 (100%) |
-| Recall: suspected_collision | 1/2 (50%) | 1/2 (50%) |
-| **Recall: all real issues** | **100/101 (99%)** | **100/101 (99%)** |
-| False positives on decoys (lower is better) | 20/20 (100%) | 1/20 (5%) |
-| Fix accuracy on recommended items | 60/65 (92%) | 79/79 (100%) |
-| Type accuracy on detected issues | 100/100 (100%) | 92/100 (92%) |
-| Escalated to a human | 55/120 (46%) | 41/120 (34%) |
+| Recall: suspected_collision | 1/2 (50%) | 0/2 (0%) |
+| **Recall: all real issues** | **100/101 (99%)** | **99/101 (98%)** |
+| False positives on decoys (lower is better) | 20/20 (100%) | 0/20 (0%) |
+| Fix accuracy on recommended items | 60/65 (92%) | 81/82 (99%) |
+| Type accuracy on detected issues | 100/100 (100%) | 99/99 (100%) |
+| Escalated to a human | 55/120 (46%) | 38/120 (32%) |
 | Flags not in the answer key | 0 | 0 |
 
 **How to read it.** Recall counts a real issue as found if it is flagged and not dismissed. A decoy counts as a false positive if it is flagged and not dismissed. Fix accuracy compares the proposed value with the answer key for items marked recommended (for the rules baseline, every hit with a concrete suggested value). Escalated counts items left for a human to decide.
 
 What this shows:
 
-- **The agent's value is in cutting false alarms, not finding more issues.** Both columns catch the same 100 of 101 real issues. Rules alone send all 20 decoys to a reviewer; with the agent, 19 are correctly dismissed with evidence (only John vs Jason Bonham was escalated).
-- **Every recommended fix was right** (79 of 79, including the 19 dismissed decoys), and fewer items need a human (34% vs 46%).
-- **The guardrail worked.** After the source-disagreement rule was added, the 5 bands whose own sources disagree went to a human instead of getting a confident wrong fix.
-- **Confidence is not a useful signal yet.** The model reported 1.00 on almost everything, so the routing leans on code rules (policy, `needs_human`, source disagreement) more than on the threshold. See Limitations.
+- **The agent's value is in cutting false alarms, not finding more issues.** Rules alone send all 20 decoys to a reviewer. With the agent, all 20 are correctly dismissed with evidence, and fewer items need a human (32% vs 46%).
+- **Recommended fixes are almost always right** (81 of 82, including the 20 dismissed decoys), and issue types are labeled correctly 99 of 99 times.
+- **The guardrails did their job.** The 5 bands whose own sources disagree all went to a human instead of getting a confident wrong fix.
+- **The one miss is instructive.** The agent cleared the Mick Jones collision (two different musicians under one name) with confidence 1.00, reasoning that "the catalog confirms these are all the same person", which a catalog can't confirm. That single item is both the lost recall (99 vs 100) and the one wrong fix. Routing every identity question to a human would fix it at the cost of 3 more reviews (the long-career decoys); that's a business call, not a model fix.
+- **Confidence is not a useful signal yet.** The model reported 1.00 on almost everything, even with a confidence rubric in the prompt, so the routing leans on code rules more than on the threshold. See Limitations.
+
+**How the agent improved between runs.** The first full run (two models, before the later prompt and guardrail fixes) dismissed 19 of 20 decoys, labeled 92% of issue types correctly, and escalated 34%. The changes after it: definitions for each issue type in the prompt, an explanation of lookalike-name pairs, and code checks that block invented values and "remove" on anything but an orphan.
 
 ## Design decisions
 
-**Deterministic rules where the answer is a fact.** Required fields, the valid year range (1900 to the current year), allowed connection types, and name matching (exact, then normalized, then rapidfuzz above 85) are code. They are fast, free, explainable, and give the same answer every time. Policy hits are marked *authoritative*: the agent can explain them but cannot dismiss them, and code (not the model) enforces that. If the agent proposes a value that breaks a policy (for example a year of 2098), code replaces it with `needs_human`.
+**Deterministic rules where the answer is a fact.** Required fields, the valid year range (1900 to the current year), allowed connection types, and name matching (exact, then normalized, then rapidfuzz above 85) are code. They are fast, free, explainable, and give the same answer every time. Policy hits are marked *authoritative*: the agent can explain them but cannot dismiss them, and code (not the model) enforces that. If the agent proposes a value that breaks a policy (for example a year of 2098), code replaces it with `needs_human`. The prompt tells the model never to invent values, and code checks it: a proposed value that doesn't appear in either system or in any tool result is also replaced with `needs_human`.
 
 **The agent where judgment is needed.** Rules are good at saying "these two values differ" and bad at saying "these are two different real bands". The agent's job is to look at the evidence (both systems, the Catalog's source rows, similar names, the policy text) and decide what kind of issue it is, whether it is a false alarm, and what the fix should be. It has four read-only tools and no way to write data. Its answer must be strict JSON that passes a Pydantic schema, or it is retried once and then sent to a human with the reason.
 
@@ -151,8 +158,8 @@ What this shows:
 
 - **The rules know the error types.** I wrote the generator and the rules, so rule recall on planted errors is close to perfect by construction. Real data drifts in ways nobody planned for; the eval measures the pipeline on known error shapes, not on unknown ones.
 - **One collision is invisible.** The two Nirvanas share members' records with nothing structural to separate them, so no rule flags them and the agent never sees them. Catching that needs an external reference source (MusicBrainz, Wikidata IDs), which is out of scope for an MVP.
-- **Confidence is self-reported.** The model's confidence is not calibrated: it said 1.00 on nearly every item, so the 0.85 threshold rarely did any work. A production version would calibrate the threshold on reviewer decisions from the audit log.
-- **Small, synthetic, free-tier.** 121 labeled items and one run is a demonstration, not a benchmark, and results can vary between runs. The run used a free Gemini key: `gemini-3.5-flash-lite` handled the first 94 issues, and when its daily quota ran out the last 26 (including the reruns after the guardrail was added) ran on `gemini-3.1-flash-lite`.
+- **Confidence is self-reported.** The model's confidence is not calibrated: it said 1.00 on nearly every item, even with a rubric in the prompt, so the 0.85 threshold rarely did any work. A production version would calibrate the threshold on reviewer decisions from the audit log.
+- **Small, synthetic, free-tier.** 121 labeled items and one run of one model (`gemini-3.1-flash-lite` on a free key) is a demonstration, not a benchmark, and results can vary between runs. A free key's daily quota means a full run can take two days; `agent.py` stops cleanly and resumes.
 - **Background knowledge.** The model knows a lot about famous bands. That helps on decoys but means it could be less useful on obscure catalog entries.
 - **No concurrency or auth in the review app.** It is a single-reviewer local tool.
 
