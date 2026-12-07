@@ -233,7 +233,13 @@ def route_proposal(candidate: dict, proposal: dict | None, error: str | None,
         p["classification"], p["proposed_fix"] = candidate["type"], candidate["suggested_fix"]
         reasons.append("policy rule is authoritative; the agent cannot dismiss it")
     fix = p["proposed_fix"]
-    if (candidate["field"] in ("genre", "formed_year") and fix != "needs_human"
+    if candidate["field"] == "identity":
+        # One name, maybe two people or bands. The model once cleared a real collision
+        # (Mick Jones) at confidence 1.0, and a wrong merge is costly, so a human always decides.
+        leaned = f" (agent leaned {p['classification']})" if p["classification"] != candidate["type"] else ""
+        p["classification"], p["proposed_fix"] = candidate["type"], "needs_human"
+        reasons.append("name-collision questions always go to a human" + leaned)
+    elif (candidate["field"] in ("genre", "formed_year") and fix != "needs_human"
             and tools.catalog_sources_disagree(candidate["entity"], candidate["field"])):
         # The model tended to trust the Catalog here with full confidence, even though
         # the Catalog's own sources disagree. Code makes this a human decision.

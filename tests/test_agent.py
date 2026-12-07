@@ -159,3 +159,13 @@ def test_pair_entities_get_explained_to_the_model():
     client.models = client
     agent.investigate_candidate(agent.build_graph(client), cand)
     assert "PAIR of names" in seen[0][0].parts[0].text
+
+
+def test_name_collisions_always_go_to_a_human():
+    cand = candidate(type="suspected_collision", entity="Mick Jones", field="identity", value_a="",
+                     value_b="Spooky Tooth (1967), The Clash (1976)", suggested_fix="needs_human",
+                     rules=["name_spans_distant_bands"])
+    result, _ = run(["done", proposal(classification="false_alarm", proposed_fix="no_change", confidence=1.0)], cand)
+    assert result["status"] == "escalated" and result["proposed_fix"] == "needs_human"
+    assert result["classification"] == "suspected_collision"
+    assert "always go to a human" in result["route_reason"] and "leaned false_alarm" in result["route_reason"]

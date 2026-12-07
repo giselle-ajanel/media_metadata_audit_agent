@@ -102,7 +102,7 @@ python agent.py              # investigate every candidate (resumes if interrupt
 python eval.py               # rules only vs rules plus agent
 streamlit run app.py         # review queue
 
-pytest                       # 41 tests, all LLM calls mocked
+pytest                       # 42 tests, all LLM calls mocked
 ```
 
 `agent.py --limit 5` runs a few issues; `agent.py --fresh` starts over. On a free Gemini key, `REQUEST_DELAY_SECONDS` in `config.py` paces requests, per-minute rate limits wait and retry, and a used-up daily quota stops the run so the next run resumes where it stopped.
@@ -120,25 +120,25 @@ Rules + agent: 120 of 120 candidates investigated (120 by `gemini-3.1-flash-lite
 | Recall: missing | 45/45 (100%) | 45/45 (100%) |
 | Recall: orphan | 12/12 (100%) | 12/12 (100%) |
 | Recall: policy_violation | 12/12 (100%) | 12/12 (100%) |
-| Recall: suspected_collision | 1/2 (50%) | 0/2 (0%) |
-| **Recall: all real issues** | **100/101 (99%)** | **99/101 (98%)** |
-| False positives on decoys (lower is better) | 20/20 (100%) | 0/20 (0%) |
-| Fix accuracy on recommended items | 60/65 (92%) | 81/82 (99%) |
-| Type accuracy on detected issues | 100/100 (100%) | 99/99 (100%) |
-| Escalated to a human | 55/120 (46%) | 38/120 (32%) |
+| Recall: suspected_collision | 1/2 (50%) | 1/2 (50%) |
+| **Recall: all real issues** | **100/101 (99%)** | **100/101 (99%)** |
+| False positives on decoys (lower is better) | 20/20 (100%) | 3/20 (15%) |
+| Fix accuracy on recommended items | 60/65 (92%) | 78/78 (100%) |
+| Type accuracy on detected issues | 100/100 (100%) | 100/100 (100%) |
+| Escalated to a human | 55/120 (46%) | 42/120 (35%) |
 | Flags not in the answer key | 0 | 0 |
 
 **How to read it.** Recall counts a real issue as found if it is flagged and not dismissed. A decoy counts as a false positive if it is flagged and not dismissed. Fix accuracy compares the proposed value with the answer key for items marked recommended (for the rules baseline, every hit with a concrete suggested value). Escalated counts items left for a human to decide.
 
 What this shows:
 
-- **The agent's value is in cutting false alarms, not finding more issues.** Rules alone send all 20 decoys to a reviewer. With the agent, all 20 are correctly dismissed with evidence, and fewer items need a human (32% vs 46%).
-- **Recommended fixes are almost always right** (81 of 82, including the 20 dismissed decoys), and issue types are labeled correctly 99 of 99 times.
-- **The guardrails did their job.** The 5 bands whose own sources disagree all went to a human instead of getting a confident wrong fix.
-- **The one miss is instructive.** The agent cleared the Mick Jones collision (two different musicians under one name) with confidence 1.00, reasoning that "the catalog confirms these are all the same person", which a catalog can't confirm. That single item is both the lost recall (99 vs 100) and the one wrong fix. Routing every identity question to a human would fix it at the cost of 3 more reviews (the long-career decoys); that's a business call, not a model fix.
+- **The agent's value is in cutting false alarms, not finding more issues.** Both columns catch 100 of 101 real issues. Rules alone send all 20 decoys to a reviewer; with the agent, 17 are correctly dismissed with evidence, and fewer items need a human (35% vs 46%).
+- **Every recommended fix was right** (78 of 78, including the 17 dismissed decoys), and issue types are labeled correctly 100 of 100 times.
+- **The guardrails did their job.** The 5 bands whose own sources disagree went to a human instead of getting a confident wrong fix, and so did every name-collision question (see below).
+- **The 3 remaining decoy "false positives" are a deliberate trade.** They are long-career artists (John Paul Jones, Steve Morse, Maciej Starosta). The agent correctly leaned "false alarm" on all three, but a code rule sends every name-collision question to a human, because the agent also cleared the real Mick Jones collision at confidence 1.00. Three extra reviews is the price of never auto-approving a wrong identity merge.
 - **Confidence is not a useful signal yet.** The model reported 1.00 on almost everything, even with a confidence rubric in the prompt, so the routing leans on code rules more than on the threshold. See Limitations.
 
-**How the agent improved between runs.** The first full run (two models, before the later prompt and guardrail fixes) dismissed 19 of 20 decoys, labeled 92% of issue types correctly, and escalated 34%. The changes after it: definitions for each issue type in the prompt, an explanation of lookalike-name pairs, and code checks that block invented values and "remove" on anything but an orphan.
+**How the agent improved between runs.** The first full run (two models, before the later fixes) dismissed 19 of 20 decoys, labeled 92% of issue types correctly, and escalated 34%. The changes after it: definitions for each issue type in the prompt, an explanation of lookalike-name pairs, and code checks that block invented values, allow "remove" only on orphans, and send name collisions to a human. The collision rule changes routing only, so it was applied to the stored model answers without calling the model again.
 
 ## Design decisions
 
@@ -148,7 +148,7 @@ What this shows:
 
 **Code decides the route, not the model.** The model reports a confidence, but the routing is deterministic: `needs_human`, any policy override, or confidence below 0.85 goes to the escalated queue; everything else is recommended. Changing the threshold is one line in `config.py`.
 
-**When the model was overconfident, the decision moved into code.** In the first full run, the agent saw that the Catalog's own source rows disagreed (The Clash listed as both Reggae and Punk Rock) and still recommended the Catalog value with confidence 1.0, five times out of five. Prompting can't guarantee that won't happen again, so now a routing rule does: if the Catalog's sources disagree on a field, the issue always goes to a human.
+**When the model was overconfident, the decision moved into code.** In the first full run, the agent saw that the Catalog's own source rows disagreed (The Clash listed as both Reggae and Punk Rock) and still recommended the Catalog value with confidence 1.0, five times out of five. Prompting can't guarantee that won't happen again, so now a routing rule does: if the Catalog's sources disagree on a field, the issue always goes to a human. The same happened with identity: the agent cleared the real Mick Jones collision (two different musicians under one name) at confidence 1.0, reasoning that the catalog "confirms" they are one person, which a catalog can't do. Now every name-collision question goes to a human, whatever the agent says.
 
 **A human decides every change.** Even recommended items need a click. The reviewer sees both systems side by side, the agent's evidence and reasoning, and the tools it called. Approve writes the agent's value, Approve edit writes the reviewer's value, Reject writes nothing. Only `corrections.py` writes data, only to `system_b_corrected.csv`, and only after a decision. Every decision is appended to `audit_log.jsonl` with the value before and after.
 

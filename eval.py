@@ -61,9 +61,10 @@ def rules_results(candidates: list[dict]) -> dict:
 
 
 def agent_results(proposals: list[dict]) -> dict:
-    """The agent can dismiss a rule hit (false_alarm); that counts as not flagged."""
+    """The agent can dismiss a rule hit (false_alarm); that counts as not flagged unless code escalated it."""
     return {key_of(p["entity"], p["field"]): {
-        "flagged": p["classification"] != "false_alarm", "fix": p["proposed_fix"],
+        # Dismissed only if the agent called it a false alarm AND it isn't waiting for a human.
+        "flagged": p["classification"] != "false_alarm" or p["status"] == "escalated", "fix": p["proposed_fix"],
         "classification": p["classification"], "status": p["status"]} for p in proposals}
 
 

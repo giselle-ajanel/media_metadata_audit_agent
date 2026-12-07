@@ -11,12 +11,12 @@ Rules + agent: 120 of 120 candidates investigated (120 by `gemini-3.1-flash-lite
 | Recall: missing | 45/45 (100%) | 45/45 (100%) |
 | Recall: orphan | 12/12 (100%) | 12/12 (100%) |
 | Recall: policy_violation | 12/12 (100%) | 12/12 (100%) |
-| Recall: suspected_collision | 1/2 (50%) | 0/2 (0%) |
-| **Recall: all real issues** | **100/101 (99%)** | **99/101 (98%)** |
-| False positives on decoys (lower is better) | 20/20 (100%) | 0/20 (0%) |
-| Fix accuracy on recommended items | 60/65 (92%) | 81/82 (99%) |
-| Type accuracy on detected issues | 100/100 (100%) | 99/99 (100%) |
-| Escalated to a human | 55/120 (46%) | 38/120 (32%) |
+| Recall: suspected_collision | 1/2 (50%) | 1/2 (50%) |
+| **Recall: all real issues** | **100/101 (99%)** | **100/101 (99%)** |
+| False positives on decoys (lower is better) | 20/20 (100%) | 3/20 (15%) |
+| Fix accuracy on recommended items | 60/65 (92%) | 78/78 (100%) |
+| Type accuracy on detected issues | 100/100 (100%) | 100/100 (100%) |
+| Escalated to a human | 55/120 (46%) | 42/120 (35%) |
 | Flags not in the answer key | 0 | 0 |
 
 **How to read it.** Recall counts a real issue as found if it is flagged and not dismissed. A decoy counts as a false positive if it is flagged and not dismissed. Fix accuracy compares the proposed value with the answer key for items marked recommended (for the rules baseline, every hit with a concrete suggested value). Escalated counts items left for a human to decide.
