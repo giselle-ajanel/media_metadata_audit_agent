@@ -1,0 +1,7 @@
+# Runtime packages for the Lambda image (boto3 ships with the Lambda base image).
+pandas==3.1.2
+rapidfuzz==3.14.7
+langgraph==1.2.25
+google-genai==3.7.0
+pydantic==2.14.4
+python-dotenv==1.2.4

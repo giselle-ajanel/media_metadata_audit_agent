@@ -102,10 +102,46 @@ python agent.py              # investigate every candidate (resumes if interrupt
 python eval.py               # rules only vs rules plus agent
 streamlit run app.py         # review queue
 
-pytest                       # 42 tests, all LLM calls mocked
+pytest                       # 54 tests, all LLM and AWS calls mocked
 ```
 
 `agent.py --limit 5` runs a few issues; `agent.py --fresh` starts over. On a free Gemini key, `REQUEST_DELAY_SECONDS` in `config.py` paces requests, per-minute rate limits wait and retry, and a used-up daily quota stops the run so the next run resumes where it stopped.
+
+## Running it on AWS
+
+The same agent also runs as a nightly job on AWS, so new issues get investigated without anyone starting a run.
+
+```mermaid
+flowchart LR
+    SCH[EventBridge Scheduler<br/>2 AM Pacific] --> L[Lambda<br/>container image]
+    S3D[(S3: System A + B)] --> L
+    SSM[(Parameter Store<br/>Gemini key)] --> L
+    L -->|proposals| DP[(DynamoDB<br/>proposals)]
+    L -->|run report| S3R[(S3: reports/)]
+    API[API Gateway] -->|GET /issues, public| L
+    API -->|POST /decisions, IAM-signed| L
+    L -->|append only| DA[(DynamoDB<br/>audit log)]
+```
+
+- **Nightly batches.** Each run checks every record with the rules, then the agent investigates the next 10 issues it hasn't seen (`batch_size`), which keeps a free Gemini key under its daily quota. A run that hits the quota or nears Lambda's 15-minute limit stops cleanly, and the next night picks up where it left off. Each run writes a report to `reports/latest.json`.
+- **The audit log can only grow.** Reviewer decisions go to `POST /decisions`, which needs AWS-signed requests. The Lambda reads the agent's proposal from DynamoDB rather than trusting the request, refuses edits that break policy, and writes with a condition that never overwrites an entry. Its IAM role can add audit entries but has no permission to update or delete them, and the table has point-in-time recovery.
+- **Least privilege and no secrets in code.** The function reads only `data/` and writes only `reports/` in S3. The Gemini key lives in Parameter Store as an encrypted SecureString, written by the deploy script and kept out of Terraform state. The answer key never leaves the laptop.
+- **Infrastructure as code.** Everything is in `cloud/terraform/` and `terraform destroy` removes it.
+
+```bash
+aws login --profile media-audit --region us-east-2   # once; opens AWS sign-in in the browser
+./cloud/deploy.sh                                    # build, push, and apply (needs Docker running)
+
+python cloud/client.py audit --batch 3               # run an audit now
+python cloud/client.py report                        # latest run report
+python cloud/client.py issues --status escalated     # what's waiting for a person
+python cloud/client.py decide C012 approved --note "matches catalog"
+python cloud/client.py log                           # every recorded decision
+
+./cloud/deploy.sh destroy                            # remove everything
+```
+
+At this size it costs well under a dollar a month: Lambda, DynamoDB, API Gateway, and S3 stay in the free tier, and the container image in ECR is a few cents.
 
 ## Results
 
@@ -161,7 +197,7 @@ What this shows:
 - **Confidence is self-reported.** The model's confidence is not calibrated: it said 1.00 on nearly every item, even with a rubric in the prompt, so the 0.85 threshold rarely did any work. A production version would calibrate the threshold on reviewer decisions from the audit log.
 - **Small, synthetic, free-tier.** 121 labeled items and one run of one model (`gemini-3.1-flash-lite` on a free key) is a demonstration, not a benchmark, and results can vary between runs. A free key's daily quota means a full run can take two days; `agent.py` stops cleanly and resumes.
 - **Background knowledge.** The model knows a lot about famous bands. That helps on decoys but means it could be less useful on obscure catalog entries.
-- **No concurrency or auth in the review app.** It is a single-reviewer local tool.
+- **No concurrency or auth in the review app.** It is a single-reviewer local tool. The AWS version records decisions through a signed API instead, but the Streamlit app still writes its own local log.
 
 ## Files
 
@@ -175,4 +211,8 @@ What this shows:
 | `corrections.py` | Applies approved fixes and appends to the audit log |
 | `app.py` | Streamlit review queue |
 | `eval.py` | Scores rules only and rules plus agent; writes `eval_results.md` |
-| `tests/` | Data generation, rules, agent (mocked), corrections |
+| `cloud/handler.py` | Lambda entry point: nightly audit, issue list, append-only decisions |
+| `cloud/terraform/` | S3, DynamoDB, ECR, Lambda, EventBridge Scheduler, API Gateway, IAM |
+| `cloud/deploy.sh` | Stores the Gemini key, builds and pushes the image, applies Terraform |
+| `cloud/client.py` | Command line for the deployed version (signed requests) |
+| `tests/` | Data generation, rules, agent (mocked), corrections, Lambda handler (mocked) |

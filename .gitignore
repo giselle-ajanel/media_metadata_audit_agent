@@ -4,3 +4,5 @@ __pycache__/
 .pytest_cache/
 data/audit_log.jsonl
 data/system_b_corrected.csv
+cloud/terraform/.terraform/
+cloud/terraform/*.tfstate*
