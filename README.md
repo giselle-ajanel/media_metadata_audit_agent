@@ -1,5 +1,7 @@
 # Media Metadata Audit Agent
 
+![Media_Metadata_Audit_Agent thumbnail](assets/thumbnail.jpg)
+
 An MVP of an agentic workflow that finds and reconciles metadata disagreements between two systems of record, with a human approving every change.
 
 ## The problem
