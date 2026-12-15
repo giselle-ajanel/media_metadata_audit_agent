@@ -11,7 +11,7 @@ import config
 import corrections
 import rules
 
-st.set_page_config(page_title="Metadata Audit Review", layout="wide")
+st.set_page_config(page_title="Music Metadata Reconciliation Engine", layout="wide")
 
 
 @st.cache_data
@@ -32,7 +32,7 @@ decided = {e["issue_id"]: e for e in corrections.read_log()}  # latest decision 
 for p in proposals:
     p["review_status"] = decided[p["issue_id"]]["decision"] if p["issue_id"] in decided else p["status"]
 
-st.title("Media Metadata Audit: review queue")
+st.title("Music Metadata Reconciliation Engine: review queue")
 if not from_agent:
     st.info("Showing rule candidates only. Run `python agent.py` for agent proposals.")
 
